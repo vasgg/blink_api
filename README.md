@@ -51,9 +51,15 @@ docker compose up -d --build
 
 API будет доступен локально на `http://127.0.0.1:8000` (и через Cloudflare Tunnel, если настроен).
 
+Если ты находишься в другой папке (например, `cd blink_api`), запускай так:
+
+```bash
+docker compose --project-directory .. --env-file ../.env up -d --build
+```
+
 ### Как это устроено
 
-- `blink1-tool` ставится внутри контейнера через `apt`
+- `blink1-tool` собирается в Docker из исходников (в Ubuntu 24.04 нет пакета `blink1-tool` в `apt`)
 - зависимости Python ставятся через `uv` (`uv sync --frozen --no-dev`)
 
 ### Доступ к USB
