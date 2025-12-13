@@ -43,7 +43,7 @@ curl -X POST "http://127.0.0.1:8000/v1/pattern/pulse" \
 
 1. Скопируй `.env.example` → `.env` и заполни `BLINK_API_TOKEN` (и `CLOUDFLARED_TOKEN`, если используешь туннель).
 2. Подключи Blink(1) по USB к хосту.
-3. Запусти:
+3. Запусти из корня репозитория (где лежит `docker-compose.yml`):
 
 ```bash
 docker compose up -d --build
