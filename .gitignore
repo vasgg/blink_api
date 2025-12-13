@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local env/config
+.env
+cloudflared/*.json
+cloudflared/config.yml
+/.idea/dictionaries/project.xml
+/.idea/inspectionProfiles/profiles_settings.xml
+/.idea/.gitignore
+/.idea/blink_tool.iml
+/.idea/misc.xml
+/.idea/modules.xml
+/.idea/vcs.xml

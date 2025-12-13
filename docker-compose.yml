@@ -1,0 +1,24 @@
+services:
+  api:
+    build: .
+    environment:
+      BLINK_API_TOKEN: ${BLINK_API_TOKEN}
+      BLINK_ENABLE_DOCS: ${BLINK_ENABLE_DOCS}
+      BLINK1_TOOL_PATH: ${BLINK1_TOOL_PATH}
+      BLINK_COMMAND_TIMEOUT_S: ${BLINK_COMMAND_TIMEOUT_S}
+      BLINK_DRY_RUN: ${BLINK_DRY_RUN}
+      BLINK_EVENTS_MAXLEN: ${BLINK_EVENTS_MAXLEN}
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    depends_on:
+      - api
+    profiles: ["tunnel"]
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARED_TOKEN}
