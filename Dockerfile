@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       pkg-config \
       libusb-1.0-0-dev \
       libhidapi-dev \
+      libudev-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
@@ -34,6 +35,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       python3-venv \
       libusb-1.0-0 \
       libhidapi-hidraw0 \
+      libudev1 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=blink1-builder /usr/local/bin/blink1-tool /usr/local/bin/blink1-tool
