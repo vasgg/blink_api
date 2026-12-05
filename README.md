@@ -70,10 +70,14 @@ docker compose --project-directory .. --env-file ../.env up -d --build
 
 ## Cloudflare Tunnel (cloudflared)
 
-В `docker-compose.yml` `cloudflared` включается профилем `tunnel`:
+Туннель по умолчанию выключен. В `docker-compose.yml` образ закреплён на
+`2026.10.3`, профиль — `cloudflare-manual`, автоматический перезапуск отключён.
+Это сохраняет приостановленный на сервере туннель при обычном запуске API.
+
+Для явного запуска туннеля:
 
 ```bash
-docker compose --profile tunnel up -d --build
+docker compose --profile cloudflare-manual up -d cloudflared
 ```
 
 В Cloudflare Zero Trust используй “token mode”:

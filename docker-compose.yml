@@ -16,9 +16,9 @@ services:
       - /dev/bus/usb:/dev/bus/usb
 
   cloudflared:
-    image: cloudflare/cloudflared:latest
-    restart: unless-stopped
+    image: cloudflare/cloudflared:2026.10.3
+    restart: "no"
     depends_on:
       - api
-    profiles: ["tunnel"]
+    profiles: ["cloudflare-manual"]
     command: tunnel --no-autoupdate run --token ${CLOUDFLARED_TOKEN:-}
